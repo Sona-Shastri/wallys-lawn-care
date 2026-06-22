@@ -37,7 +37,7 @@
   header.nav{position:sticky;top:0;z-index:60;background:rgba(247,250,246,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
   .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.12rem;color:var(--green-800);letter-spacing:-.2px}
-  .brand .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,var(--green-600),var(--green-800));display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}
+  .brand .mark{width:44px;height:44px;border-radius:11px;object-fit:cover;background:var(--green-800);box-shadow:var(--shadow-sm);display:block}
   .brand .mark .icon{width:20px;height:20px;stroke-width:1.7}
   nav ul{display:flex;gap:30px;list-style:none;align-items:center}
   nav a.link{font-weight:500;color:var(--ink);position:relative;font-size:.95rem;opacity:.85}
@@ -182,7 +182,7 @@
 <!-- NAV -->
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#home" class="brand"><span class="mark"><svg class="icon"><use href="#i-leaf"/></svg></span> Wally's Lawn Care</a>
+    <a href="#home" class="brand"><img class="mark" src="images/logo.png" alt="Wally's Lawn Care LLC logo" width="44" height="44"> Wally's Lawn Care</a>
     <nav>
       <ul id="menu">
         <li><a class="link" href="#about">About</a></li>
@@ -324,7 +324,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="brand"><span class="mark"><svg class="icon"><use href="#i-leaf"/></svg></span> Wally's Lawn Care LLC</div>
+    <div class="brand"><img class="mark" src="images/logo.png" alt="Wally's Lawn Care LLC logo" width="44" height="44"> Wally's Lawn Care LLC</div>
     <p>2077 Sutcliffe Dr, Romeoville, IL 60446 &nbsp;·&nbsp; <a href="tel:+18156906550">(815) 690-6550</a></p>
     <p style="margin-top:8px;opacity:.65">© 2026 Wally's Lawn Care LLC · Licensed &amp; Insured · All rights reserved.</p>
   </div>
