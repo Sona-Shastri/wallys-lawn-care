@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wally's Lawn Care LLC | Romeoville, IL — Professional Lawn Care & Landscaping</title>
+<meta name="description" content="Wally's Lawn Care LLC — 5-star rated lawn care, mowing, and landscaping in Romeoville, Illinois. Trustworthy, professional, and on time. Call (815) 690-6550.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#12301a;
+    --green-800:#1a4123;
+    --green-700:#235730;
+    --green-600:#2f7d3a;
+    --green-500:#3f9b4d;
+    --sage:#9cc5a1;
+    --sage-soft:#cfe3d0;
+    --ink:#1c2a20;
+    --muted:#5e6c61;
+    --paper:#f7faf6;
+    --line:#e4ede2;
+    --gold:#c79a36;
+    --shadow:0 18px 44px -22px rgba(18,48,26,.55);
+    --shadow-sm:0 10px 26px -18px rgba(18,48,26,.5);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .icon{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(247,250,246,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.12rem;color:var(--green-800);letter-spacing:-.2px}
+  .brand .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,var(--green-600),var(--green-800));display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}
+  .brand .mark .icon{width:20px;height:20px;stroke-width:1.7}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a.link{font-weight:500;color:var(--ink);position:relative;font-size:.95rem;opacity:.85}
+  nav a.link::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--green-600);transition:width .25s}
+  nav a.link:hover{opacity:1}
+  nav a.link:hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--green-600);color:#fff;font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:10px;box-shadow:var(--shadow-sm);transition:transform .2s, background .2s, box-shadow .2s;cursor:pointer;border:none}
+  .btn .icon{width:17px;height:17px}
+  .btn:hover{transform:translateY(-2px);background:var(--green-700);box-shadow:var(--shadow)}
+  .btn.outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+  .btn.outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .btn.outline.dark{color:var(--green-700);border-color:var(--line);background:#fff}
+  .btn.outline.dark:hover{background:var(--paper);border-color:var(--sage)}
+  .nav .btn{padding:10px 20px}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--green-800);padding:6px}
+  .menu-toggle .icon{width:26px;height:26px;stroke-width:2}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(1100px 520px at 82% -12%, rgba(140,196,140,.20), transparent 62%),
+      linear-gradient(158deg,#11301a 0%,#1a4123 46%,#235e31 100%);}
+  /* subtle topographic-style contour lines for a refined, textured backdrop */
+  .hero .contours{position:absolute;inset:0;opacity:.10;background-image:
+    repeating-radial-gradient(circle at 78% 18%, transparent 0 38px, rgba(255,255,255,.5) 38px 39px);}
+  .hero .wrap{position:relative;z-index:5;padding-top:48px;padding-bottom:56px}
+  .hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#eaf3ea;font-weight:500;font-size:.84rem;padding:7px 16px;border-radius:999px;margin-bottom:22px;letter-spacing:.2px}
+  .hero-badge .stars{color:var(--gold);letter-spacing:1px}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:700;line-height:1.08;letter-spacing:-1.2px;color:#fff}
+  .hero h1 .accent{display:block;font-weight:500;color:var(--sage);margin-top:6px;font-size:clamp(1.5rem,3.2vw,2.3rem);letter-spacing:-.6px}
+  .hero p.lead{font-size:1.14rem;color:rgba(238,245,238,.82);max-width:540px;margin:20px 0 30px;font-weight:400}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{margin-top:22px;display:flex;align-items:center;gap:10px;color:rgba(238,245,238,.82);font-size:.95rem}
+  .hero-meta .stars{color:var(--gold);letter-spacing:1px}
+  .hero-meta .dot{opacity:.4}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:90px 0}
+  .section-head{text-align:center;max-width:660px;margin:0 auto 52px}
+  .eyebrow{color:var(--green-600);font-weight:600;letter-spacing:2.5px;text-transform:uppercase;font-size:.76rem}
+  .section-head h2{font-size:clamp(1.9rem,3.5vw,2.5rem);color:var(--green-900);margin:12px 0 14px;letter-spacing:-.6px;font-weight:700}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+
+  /* About */
+  #about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .about-grid .eyebrow{display:block;margin-bottom:10px}
+  .about-grid h2{font-size:clamp(1.8rem,3.2vw,2.3rem);color:var(--green-900);letter-spacing:-.6px;margin-bottom:16px;font-weight:700}
+  .about-grid p{color:var(--muted);margin-bottom:16px;font-size:1.04rem}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--paper);color:var(--green-700);font-weight:500;font-size:.88rem;padding:8px 15px;border-radius:8px;border:1px solid var(--line)}
+  .pill .icon{width:15px;height:15px;color:var(--green-500)}
+  .about-art{background:linear-gradient(158deg,var(--green-700),var(--green-900));border-radius:var(--radius);color:#fff;padding:38px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .about-art .lbl{opacity:.82;margin-bottom:14px;font-size:.92rem;letter-spacing:.3px}
+  .about-art .big{font-size:3.2rem;font-weight:700;line-height:1;letter-spacing:-1px}
+  .about-art .big .stars{font-size:1.4rem;color:var(--gold);margin-left:6px;letter-spacing:1px}
+  .about-art .row{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .about-art .stat{flex:1;min-width:110px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
+  .about-art .stat b{font-size:1.4rem;display:block;font-weight:700}
+  .about-art .stat span{font-size:.82rem;opacity:.82}
+
+  /* Services */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+  .card{background:#fff;border-radius:var(--radius);padding:32px 28px;box-shadow:var(--shadow-sm);border:1px solid var(--line);transition:transform .25s, box-shadow .25s, border-color .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--sage-soft)}
+  .card .ico{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(150deg,#eaf3ea,#d6e8d8);color:var(--green-700);margin-bottom:18px}
+  .card .ico .icon{width:25px;height:25px}
+  .card h3{font-size:1.15rem;color:var(--green-900);margin-bottom:8px;font-weight:600}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  /* Reviews */
+  #reviews{background:linear-gradient(180deg,#fff,var(--paper))}
+  .rating-banner{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 32px;box-shadow:var(--shadow-sm);width:fit-content;margin:0 auto 46px}
+  .rating-banner .num{font-size:2.1rem;font-weight:700;color:var(--green-700);letter-spacing:-1px}
+  .rating-banner .stars{color:var(--gold);font-size:1.25rem;letter-spacing:1px}
+  .rating-banner small{color:var(--muted)}
+  .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .review{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+  .review:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .review .stars{color:var(--gold);font-size:1rem;letter-spacing:1px;margin-bottom:14px}
+  .review p{color:#33473a;margin-bottom:20px;font-size:1rem}
+  .review .who{display:flex;align-items:center;gap:13px}
+  .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--green-600),var(--green-800))}
+  .avatar .icon{width:20px;height:20px}
+  .who b{display:block;font-size:.95rem;font-weight:600}
+  .who span{font-size:.82rem;color:var(--muted)}
+  .reviews-more{text-align:center;margin-top:30px}
+
+  /* Contact */
+  #contact{background:linear-gradient(158deg,var(--green-900),#0c2413);color:#fff}
+  #contact .eyebrow{color:var(--sage)}
+  #contact .section-head h2{color:#fff}
+  #contact .section-head p{color:rgba(238,245,238,.78)}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:38px}
+  .contact-card{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:28px 24px;text-align:center;transition:background .25s, transform .25s, border-color .25s}
+  .contact-card:hover{background:rgba(255,255,255,.10);transform:translateY(-4px);border-color:rgba(255,255,255,.25)}
+  .contact-card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin:0 auto 14px;background:rgba(156,197,161,.18);color:var(--sage)}
+  .contact-card .ico .icon{width:22px;height:22px}
+  .contact-card h4{font-size:.98rem;margin-bottom:6px;font-weight:600}
+  .contact-card span{color:var(--sage-soft);font-weight:500;font-size:.92rem;word-break:break-word}
+  .contact-cta{text-align:center}
+
+  footer{background:#0a1f10;color:rgba(238,245,238,.6);text-align:center;padding:34px 0;font-size:.88rem}
+  footer .brand{justify-content:center;color:#fff;margin-bottom:10px}
+  footer .brand .mark{background:rgba(255,255,255,.1)}
+  footer a{color:var(--sage)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:820px){
+    nav ul{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;gap:0;padding:8px 0;box-shadow:var(--shadow);transform:translateY(-150%);transition:transform .3s;border-bottom:1px solid var(--line)}
+    nav ul.open{transform:none}
+    nav ul li{width:100%;text-align:center;padding:13px 0;border-bottom:1px solid var(--paper)}
+    .menu-toggle{display:block}
+    .about-grid{grid-template-columns:1fr}
+    .hero{min-height:auto}
+    .hero .wrap{padding-bottom:64px}
+  }
+</style>
+</head>
+<body>
+
+<!-- icon symbol definitions -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8a7 7 0 0 1-13 4z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.96.72 2.88a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.2-1.29a2 2 0 0 1 2.11-.45c.92.35 1.88.59 2.88.72A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-mower" viewBox="0 0 24 24"><path d="M3 17h11l3-4h4"/><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M14 13V7h3M7 13l-1-4"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M12 16a5 5 0 0 0 4-8 4 4 0 0 0-8 0 5 5 0 0 0 4 8z"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+  <symbol id="i-leaf2" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8a7 7 0 0 1-13 4z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand"><span class="mark"><svg class="icon"><use href="#i-leaf"/></svg></span> Wally's Lawn Care</a>
+    <nav>
+      <ul id="menu">
+        <li><a class="link" href="#about">About</a></li>
+        <li><a class="link" href="#services">Services</a></li>
+        <li><a class="link" href="#reviews">Reviews</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+        <li><a class="btn" href="tel:+18156906550"><svg class="icon"><use href="#i-phone"/></svg> Call Now</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="contours"></div>
+  <div class="wrap">
+    <span class="hero-badge"><span class="stars">★★★★★</span> 5.0 on Google &nbsp;·&nbsp; Romeoville, IL</span>
+    <h1>Professional lawn care,
+      <span class="accent">done right and on time.</span>
+    </h1>
+    <p class="lead">Trustworthy, reliable mowing &amp; landscaping for homes and businesses across Romeoville and the surrounding suburbs — backed by a perfect 5-star reputation.</p>
+    <div class="hero-cta">
+      <a class="btn" href="tel:+18156906550"><svg class="icon"><use href="#i-phone"/></svg> (815) 690-6550</a>
+      <a class="btn outline" href="#services">View Services <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="hero-meta"><span class="stars">★★★★★</span> <b>5.0 rating</b> <span class="dot">·</span> Open 24 hours</div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Who We Are</span>
+        <h2>Your local lawn care professionals</h2>
+        <p>Wally's Lawn Care LLC is a licensed, locally owned and operated lawn care service based right here in Romeoville, Illinois. Wally is known around town as a stand-up guy — honest, dependable, and genuinely proud of every yard he maintains.</p>
+        <p>From weekly mowing to full-season landscaping, the goal is simple: a beautiful, healthy lawn with zero hassle for you. Customers have trusted Wally for years, and the work is always done <b>perfectly and on time</b>.</p>
+        <div class="pill-row">
+          <span class="pill"><svg class="icon"><use href="#i-check"/></svg> Licensed LLC</span>
+          <span class="pill"><svg class="icon"><use href="#i-check"/></svg> Locally Owned</span>
+          <span class="pill"><svg class="icon"><use href="#i-check"/></svg> Reliable &amp; On Time</span>
+          <span class="pill"><svg class="icon"><use href="#i-check"/></svg> Friendly Service</span>
+        </div>
+      </div>
+      <div class="about-art reveal">
+        <div class="lbl">Rated by local homeowners</div>
+        <div class="big">5.0<span class="stars">★★★★★</span></div>
+        <div class="row">
+          <div class="stat"><b>100%</b><span>Recommend</span></div>
+          <div class="stat"><b>24/7</b><span>Availability</span></div>
+          <div class="stat"><b>Local</b><span>Romeoville</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2>Full-service lawn &amp; landscape care</h2>
+      <p>Everything your property needs to look its best, all season long.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ico"><svg class="icon"><use href="#i-mower"/></svg></div><h3>Lawn Mowing</h3><p>Crisp, even cuts on a schedule that fits your yard, with clean edges and a tidy finish every visit.</p></div>
+      <div class="card reveal"><div class="ico"><svg class="icon"><use href="#i-tree"/></svg></div><h3>Landscaping</h3><p>Beds, shrubs and shaping to give your property polished, well-kept curb appeal.</p></div>
+      <div class="card reveal"><div class="ico"><svg class="icon"><use href="#i-scissors"/></svg></div><h3>Trimming &amp; Edging</h3><p>Detailed trimming along walkways, fences and borders for a sharp, professional look.</p></div>
+      <div class="card reveal"><div class="ico"><svg class="icon"><use href="#i-leaf2"/></svg></div><h3>Seasonal Cleanup</h3><p>Spring and fall cleanups to clear leaves and debris and keep your lawn healthy year-round.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Customer Reviews</span>
+      <h2>What our customers say</h2>
+    </div>
+    <div class="rating-banner reveal">
+      <span class="num">5.0</span>
+      <span><span class="stars">★★★★★</span><br><small>Based on Google &amp; Birdeye reviews</small></span>
+    </div>
+    <div class="rev-grid">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Very trustworthy lawn service. Wally himself is a stand up guy and is very professional. Would recommend to everyone looking for lawn care."</p>
+        <div class="who"><div class="avatar"><svg class="icon"><use href="#i-user"/></svg></div><div><b>Verified Customer</b><span>Romeoville, IL</span></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We've been using Wally for years! We recommend him to everyone for their landscaping needs. Always does the job perfect and timely every time. Highly recommend!"</p>
+        <div class="who"><div class="avatar"><svg class="icon"><use href="#i-user"/></svg></div><div><b>Longtime Client</b><span>Romeoville, IL</span></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Professional, reliable and great quality work. Wally is dependable and the landscaping always looks fantastic. Couldn't ask for better."</p>
+        <div class="who"><div class="avatar"><svg class="icon"><use href="#i-user"/></svg></div><div><b>Happy Neighbor</b><span>Romeoville, IL</span></div></div>
+      </div>
+    </div>
+    <div class="reviews-more reveal">
+      <a class="btn outline dark" href="https://www.google.com/search?q=Wally%27s+Lawn+Care+LLC+Romeoville+IL+reviews" target="_blank" rel="noopener">Read more reviews on Google <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Request a free quote today</h2>
+      <p>Call, text, or stop by — Wally's is open 24 hours and ready to help.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="tel:+18156906550">
+        <div class="ico"><svg class="icon"><use href="#i-phone"/></svg></div><h4>Call Us</h4><span>(815) 690-6550</span>
+      </a>
+      <a class="contact-card reveal" href="sms:+18156906550">
+        <div class="ico"><svg class="icon"><use href="#i-chat"/></svg></div><h4>Text Us</h4><span>(815) 690-6550</span>
+      </a>
+      <a class="contact-card reveal" href="https://maps.google.com/?q=2077+Sutcliffe+Dr,+Romeoville,+IL+60446" target="_blank" rel="noopener">
+        <div class="ico"><svg class="icon"><use href="#i-pin"/></svg></div><h4>Visit / Directions</h4><span>2077 Sutcliffe Dr, Romeoville, IL 60446</span>
+      </a>
+      <div class="contact-card reveal">
+        <div class="ico"><svg class="icon"><use href="#i-clock"/></svg></div><h4>Hours</h4><span>Open 24 Hours</span>
+      </div>
+    </div>
+    <div class="contact-cta reveal">
+      <a class="btn" href="tel:+18156906550"><svg class="icon"><use href="#i-phone"/></svg> Get Your Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="mark"><svg class="icon"><use href="#i-leaf"/></svg></span> Wally's Lawn Care LLC</div>
+    <p>2077 Sutcliffe Dr, Romeoville, IL 60446 &nbsp;·&nbsp; <a href="tel:+18156906550">(815) 690-6550</a></p>
+    <p style="margin-top:8px;opacity:.65">© 2026 Wally's Lawn Care LLC · Licensed &amp; Insured · All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const toggle=document.getElementById('menuToggle');
+  const menu=document.getElementById('menu');
+  toggle.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
