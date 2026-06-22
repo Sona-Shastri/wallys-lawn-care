@@ -63,6 +63,10 @@
   /* subtle topographic-style contour lines for a refined, textured backdrop */
   .hero .contours{position:absolute;inset:0;opacity:.10;background-image:
     repeating-radial-gradient(circle at 78% 18%, transparent 0 38px, rgba(255,255,255,.5) 38px 39px);}
+  /* faded gold garden-tool emblem (rake, shovel, pitchfork) behind hero content */
+  .hero .tools{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+  .hero .tools svg{width:min(640px,86%);height:auto;opacity:.13}
+  @media(max-width:760px){ .hero .tools svg{opacity:.10;width:108%} }
   .hero .wrap{position:relative;z-index:5;padding-top:48px;padding-bottom:56px}
   .hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#eaf3ea;font-weight:500;font-size:.84rem;padding:7px 16px;border-radius:999px;margin-bottom:22px;letter-spacing:.2px}
   .hero-badge .stars{color:var(--gold);letter-spacing:1px}
@@ -199,6 +203,42 @@
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="contours"></div>
+  <div class="tools" aria-hidden="true">
+    <svg viewBox="0 0 600 470" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <!-- RAKE (left, fanned) -->
+      <g transform="rotate(-19 300 420)" stroke="#c79a36" stroke-width="7" stroke-linecap="round">
+        <line x1="300" y1="150" x2="300" y2="408"/>
+        <g stroke-width="5">
+          <line x1="300" y1="150" x2="221" y2="86"/>
+          <line x1="300" y1="150" x2="240" y2="68"/>
+          <line x1="300" y1="150" x2="262" y2="56"/>
+          <line x1="300" y1="150" x2="284" y2="49"/>
+          <line x1="300" y1="150" x2="300" y2="47"/>
+          <line x1="300" y1="150" x2="316" y2="49"/>
+          <line x1="300" y1="150" x2="338" y2="56"/>
+          <line x1="300" y1="150" x2="360" y2="68"/>
+          <line x1="300" y1="150" x2="379" y2="86"/>
+        </g>
+        <path d="M221 86 A100 100 0 0 1 379 86" stroke-width="5"/>
+      </g>
+      <!-- PITCHFORK (right, fanned) -->
+      <g transform="rotate(19 300 420)" stroke="#c79a36" stroke-width="7" stroke-linecap="round" fill="#c79a36">
+        <line x1="300" y1="150" x2="300" y2="408" stroke-linecap="round"/>
+        <path d="M268 150 q-4 -34 -2 -62" stroke-width="6" fill="none"/>
+        <path d="M289 150 q-2 -40 0 -74" stroke-width="6" fill="none"/>
+        <path d="M311 150 q2 -40 0 -74" stroke-width="6" fill="none"/>
+        <path d="M332 150 q4 -34 2 -62" stroke-width="6" fill="none"/>
+        <path d="M262 150 q38 -22 76 0 q-38 14 -76 0 Z" stroke="none"/>
+      </g>
+      <!-- SHOVEL (center, upright) -->
+      <g fill="#c79a36" stroke="#c79a36" stroke-linejoin="round">
+        <rect x="295" y="150" width="10" height="248" rx="5" stroke="none"/>
+        <path d="M300 52 C274 74 264 108 264 138 C264 158 280 172 300 172 C320 172 336 158 336 138 C336 108 326 74 300 52 Z" stroke="none"/>
+        <rect x="285" y="150" width="30" height="12" rx="4" stroke="none"/>
+        <path d="M278 396 h44 a14 14 0 0 1 14 14 v6 a8 8 0 0 1 -8 8 h-56 a8 8 0 0 1 -8 -8 v-6 a14 14 0 0 1 14 -14 Z" fill="none" stroke-width="7"/>
+      </g>
+    </svg>
+  </div>
   <div class="wrap">
     <span class="hero-badge"><span class="stars">★★★★★</span> 5.0 on Google &nbsp;·&nbsp; Romeoville, IL</span>
     <h1>Professional lawn care,
