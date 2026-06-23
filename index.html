@@ -38,7 +38,7 @@
   header.nav{position:sticky;top:0;z-index:60;background:rgba(247,250,246,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
   .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.12rem;color:var(--green-800);letter-spacing:-.2px}
-  .brand .mark{width:44px;height:44px;border-radius:11px;object-fit:cover;background:var(--green-800);box-shadow:var(--shadow-sm);display:block}
+  .brand .mark{width:46px;height:46px;object-fit:contain;background:transparent;display:block}
   .brand .mark .icon{width:20px;height:20px;stroke-width:1.7}
   nav ul{display:flex;gap:30px;list-style:none;align-items:center}
   nav a.link{font-weight:500;color:var(--ink);position:relative;font-size:.95rem;opacity:.85}
@@ -104,6 +104,14 @@
   .about-art .stat span{font-size:.82rem;opacity:.82}
 
   /* Services */
+  .collage{padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-top:4px solid var(--green-600);background:var(--green-600)}
+  .collage figure{margin:0;overflow:hidden;height:clamp(120px,14vw,175px);position:relative;cursor:pointer}
+  .collage figure a{display:block;width:100%;height:100%}
+  .collage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  .collage figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(18,48,26,.30));opacity:0;transition:opacity .35s}
+  .collage figure:hover img{transform:scale(1.07)}
+  .collage figure:hover::after{opacity:1}
+  @media(max-width:820px){.collage{grid-template-columns:repeat(2,1fr)}}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
   .card{background:#fff;border-radius:var(--radius);padding:32px 28px;box-shadow:var(--shadow-sm);border:1px solid var(--line);transition:transform .25s, box-shadow .25s, border-color .25s}
   .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--sage-soft)}
@@ -252,6 +260,14 @@
     <div class="hero-meta"><span class="stars">★★★★★</span> <b>5.0 rating</b> <span class="dot">·</span> Open 24 hours</div>
   </div>
 
+</section>
+
+<!-- GALLERY STRIP -->
+<section class="collage" aria-label="Lawn & landscaping work">
+  <figure><a href="#services" aria-label="View services"><img src="images/mow.jpg" alt="Lawn mowing" loading="lazy"></a></figure>
+  <figure><a href="#services" aria-label="View services"><img src="images/land.jpg" alt="Landscaping" loading="lazy"></a></figure>
+  <figure><a href="#services" aria-label="View services"><img src="images/trim.jpg" alt="Trimming and edging" loading="lazy"></a></figure>
+  <figure><a href="#services" aria-label="View services"><img src="images/yard.jpg" alt="Yard maintenance" loading="lazy"></a></figure>
 </section>
 
 <!-- ABOUT -->
