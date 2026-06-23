@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>if('scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('pageshow',function(){if(!location.hash)window.scrollTo({top:0,left:0,behavior:'instant'});});</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);function _t(){if(!location.hash)window.scrollTo(0,0);}addEventListener('DOMContentLoaded',_t);addEventListener('load',_t);addEventListener('pageshow',_t);</script>
 <title>Wally's Lawn Care LLC | Romeoville, IL — Professional Lawn Care & Landscaping</title>
 <meta name="description" content="Wally's Lawn Care LLC — 5-star rated lawn care, mowing, and landscaping in Romeoville, Illinois. Trustworthy, professional, and on time. Call (815) 690-6550.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,8 +62,7 @@
       radial-gradient(1100px 520px at 82% -12%, rgba(140,196,140,.20), transparent 62%),
       linear-gradient(158deg,#11301a 0%,#1a4123 46%,#235e31 100%);}
   /* subtle topographic-style contour lines for a refined, textured backdrop */
-  .hero .contours{position:absolute;inset:0;opacity:.10;background-image:
-    repeating-radial-gradient(circle at 78% 18%, transparent 0 38px, rgba(255,255,255,.5) 38px 39px);}
+  .hero .contours{display:none}
   /* faded gold garden-tool emblem (rake, shovel, pitchfork) behind hero content */
   .hero .tools{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
   .hero .tools svg{width:min(640px,86%);height:auto;opacity:.13}
